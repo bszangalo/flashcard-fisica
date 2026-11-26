@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards de Física</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0d0e12;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container dos Flashcards (Alinhamento Horizontal) */
+        .card-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Estrutura 3D do Flashcard */
+        .flashcard {
+            background-color: transparent;
+            width: 300px;
+            height: 420px;
+            perspective: 1000px; /* Ativa o efeito 3D */
+        }
+
+        /* O elemento interno que vai girar */
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s ease-in-out, box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+            border-radius: 15px;
+        }
+
+        /* Efeito de virar ao passar o mouse */
+        .flashcard:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Configuração de Frente e Verso */
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Suporte Safari */
+            backface-visibility: hidden;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Lado da Frente */
+        .card-front {
+            background-color: #1a1c23;
+        }
+
+        /* Espaço para Imagem */
+        .card-image {
+            width: 100%;
+            height: 65%;
+            background-color: #2a2e3d;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-title {
+            height: 35%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Lado de Trás */
+        .card-back {
+            background-color: #15161b;
+            transform: rotateY(180deg);
+            padding: 25px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-back h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            padding-bottom: 5px;
+            width: 100%;
+        }
+
+        .card-back p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #cdcdcd;
+            text-align: justify;
+        }
+
+        /* --- Customização de Cores e Auras/Brilhos --- */
+
+        /* 1. Cinemática - Aura Roxa */
+        .cinematica .card-inner {
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+        }
+        .cinematica:hover .card-inner {
+            box-shadow: 0 0 35px rgba(138, 43, 226, 0.9), 0 0 15px rgba(138, 43, 226, 0.5);
+        }
+        .cinematica .card-title, .cinematica .card-back h3 {
+            color: #a04ef6;
+        }
+
+        /* 2. Termodinâmica - Aura Vermelha */
+        .termodinamica .card-inner {
+            box-shadow: 0 0 15px rgba(211, 47, 47, 0.3);
+        }
+        .termodinamica:hover .card-inner {
+            box-shadow: 0 0 35px rgba(211, 47, 47, 0.9), 0 0 15px rgba(211, 47, 47, 0.5);
+        }
+        .termodinamica .card-title, .termodinamica .card-back h3 {
+            color: #ff4d4d;
+        }
+
+        /* 3. Eletromagnetismo - Aura Azul Neon */
+        .eletromagnetismo .card-inner {
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+        }
+        .eletromagnetismo:hover .card-inner {
+            box-shadow: 0 0 35px rgba(0, 191, 255, 0.9), 0 0 15px rgba(0, 191, 255, 0.5);
+        }
+        .eletromagnetismo .card-title, .eletromagnetismo .card-back h3 {
+            color: #00bfff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+
+        <!-- CARD 1: CINEMÁTICA -->
+        <div class="flashcard cinematica">
+            <div class="card-inner">
+                <div class="card-front">
+                    <!-- Substitua pela URL da imagem desejada se preferir -->
+                    <div class="card-image" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22273%22 viewBox=%220 0 300 273%22><rect width=%22300%22 height=%22273%22 fill=%22%23251b38%22/><path d=%22M20 220 Q 150 30 280 220%22 fill=%22none%22 stroke=%22%23a04ef6%22 stroke-width=%224%22 stroke-dasharray=%228 6%22/><circle cx=%22150%22 cy=%22125%22 r=%2212%22 fill=%22%23a04ef6%22/><text x=%22150%22 y=%22252%22 fill=%22%23d8b4fe%22 font-size=%2214%22 font-family=%22sans-serif%22 text-anchor=%22middle%22>v = Δs / Δt • a = Δv / Δt</text></svg>');"></div>
+                    <div class="card-title">Cinemática</div>
+                </div>
+                <div class="card-back">
+                    <h3>Conceito</h3>
+                    <p>A Cinemática descreve o movimento dos corpos sem analisar suas causas. Relaciona posição, deslocamento, velocidade e aceleração ao longo do tempo, servindo de base para entender trajetórias como o movimento uniforme (MU), o uniformemente variado (MUV) e os lançamentos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 2: TERMODINÂMICA -->
+        <div class="flashcard termodinamica">
+            <div class="card-inner">
+                <div class="card-front">
+                    <!-- Substitua pela URL da imagem desejada se preferir -->
+                    <div class="card-image" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22273%22 viewBox=%220 0 300 273%22><rect width=%22300%22 height=%22273%22 fill=%22%2338181c%22/><circle cx=%22150%22 cy=%22125%22 r=%2255%22 fill=%22none%22 stroke=%22%23ff4d4d%22 stroke-width=%224%22/><circle cx=%22150%22 cy=%22125%22 r=%2224%22 fill=%22%23ff4d4d%22/><text x=%22150%22 y=%22252%22 fill=%22%23fecaca%22 font-size=%2214%22 font-family=%22sans-serif%22 text-anchor=%22middle%22>ΔU = Q - τ • PV = nRT</text></svg>');"></div>
+                    <div class="card-title">Termodinâmica</div>
+                </div>
+                <div class="card-back">
+                    <h3>Conceito</h3>
+                    <p>A Termodinâmica estuda as trocas de calor, temperatura, trabalho e energia interna nos sistemas físicos. Suas leis explicam o equilíbrio térmico, a conservação da energia nos processos térmicos, o comportamento dos gases e os limites de eficiência das máquinas térmicas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 3: ELETROMAGNETISMO -->
+        <div class="flashcard eletromagnetismo">
+            <div class="card-inner">
+                <div class="card-front">
+                    <!-- Substitua pela URL da imagem desejada se preferir -->
+                    <div class="card-image" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22273%22 viewBox=%220 0 300 273%22><rect width=%22300%22 height=%22273%22 fill=%22%23122738%22/><ellipse cx=%22150%22 cy=%22125%22 rx=%2285%22 ry=%2235%22 fill=%22none%22 stroke=%22%2300bfff%22 stroke-width=%223%22 transform=%22rotate(25 150 125)%22/><ellipse cx=%22150%22 cy=%22125%22 rx=%2285%22 ry=%2235%22 fill=%22none%22 stroke=%22%2300bfff%22 stroke-width=%223%22 transform=%22rotate(-25 150 125)%22/><text x=%22150%22 y=%22252%22 fill=%22%23bae6fd%22 font-size=%2214%22 font-family=%22sans-serif%22 text-anchor=%22middle%22>U = R·i • F = q·v·B·senθ</text></svg>');"></div>
+                    <div class="card-title">Eletromagnetismo</div>
+                </div>
+                <div class="card-back">
+                    <h3>Conceito</h3>
+                    <p>O Eletromagnetismo reúne os fenômenos elétricos e magnéticos produzidos por cargas elétricas em repouso ou movimento. Abrange eletrostática, circuitos elétricos, campos magnéticos e indução eletromagnética, essenciais para motores, geradores e comunicações sem fio.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

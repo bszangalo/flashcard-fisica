@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards de Física</title>
+    <style>
+        /* ==========================================================================
+           RESET E CONFIGURAÇÕES GERAIS
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0d0e12;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container que alinha os 3 cards na horizontal */
+        .card-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap; /* Permite quebrar linha em telas pequenas (responsivo) */
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           ESTRUTURA 3D DO FLASHCARD (FLIP EFFECT)
+           ========================================================================== */
+        .flashcard {
+            background-color: transparent;
+            width: 300px;
+            height: 420px;
+            perspective: 1000px; /* Ativa a perspectiva 3D necessária para o giro */
+        }
+
+        /* O elemento interno que realiza a rotação */
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+            border-radius: 15px;
+        }
+
+        /* Efeito de virar ao passar o mouse */
+        .flashcard:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Configurações compartilhadas para a Frente e Verso */
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Suporte para Safari */
+            backface-visibility: hidden;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ==========================================================================
+           LADO DA FRENTE (IMAGE & TITLE)
+           ========================================================================== */
+        .card-front {
+            background-color: #1a1c23;
+        }
+
+        /* Espaço reservado para a foto de fundo */
+        .card-image {
+            width: 100%;
+            height: 65%;
+            background-color: #2a2e3d;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #717791;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 16px;
+            text-align: center;
+        }
+
+        /* Título na parte inferior da frente */
+        .card-title {
+            height: 35%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        /* ==========================================================================
+           LADO DE TRÁS (HISTÓRIA/TEXTO)
+           ========================================================================== */
+        .card-back {
+            background-color: #14151a;
+            transform: rotateY(180deg); /* Mantém o verso invertido por padrão */
+            padding: 25px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-back h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.15);
+            padding-bottom: 5px;
+            width: 100%;
+            letter-spacing: 1px;
+        }
+
+        .card-back p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #d1d1d6;
+            text-align: justify;
+        }
+
+        /* ==========================================================================
+           CUSTOMIZAÇÃO DE CORES E AURAS (BRILHO PERSONALIZADO)
+           ========================================================================== */
+
+        /* 1. Cinemática - Aura Roxa */
+        .cinematica .card-inner {
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.2);
+        }
+        .cinematica:hover .card-inner {
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.8), 0 0 15px rgba(138, 43, 226, 0.4);
+        }
+        .cinematica .card-title, .cinematica .card-back h3 {
+            color: #a04ef6;
+        }
+
+        /* 2. Termodinâmica - Aura Vermelha */
+        .termodinamica .card-inner {
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.2);
+        }
+        .termodinamica:hover .card-inner {
+            box-shadow: 0 0 30px rgba(211, 47, 47, 0.8), 0 0 15px rgba(211, 47, 47, 0.4);
+        }
+        .termodinamica .card-title, .termodinamica .card-back h3 {
+            color: #ff4d4d;
+        }
+
+        /* 3. Eletromagnetismo - Aura Azul Neon */
+        .eletromagnetismo .card-inner {
+            box-shadow: 0 4px 15px rgba(0, 191, 255, 0.2);
+        }
+        .eletromagnetismo:hover .card-inner {
+            box-shadow: 0 0 30px rgba(0, 191, 255, 0.8), 0 0 15px rgba(0, 191, 255, 0.4);
+        }
+        .eletromagnetismo .card-title, .eletromagnetismo .card-back h3 {
+            color: #00bfff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <!-- Card 1: Cinemática -->
+        <div class="flashcard cinematica">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-image">Espaço para imagem de movimento e trajetória</div>
+                    <div class="card-title">Cinemática</div>
+                </div>
+                <div class="card-back">
+                    <h3>Cinemática</h3>
+                    <p>Estuda o movimento dos corpos no espaço e no tempo sem se preocupar com as forças que o causam. Envolve grandezas como posição, deslocamento, velocidade escalar ou vetorial e aceleração, incluindo o MRU, o MRUV e os lançamentos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Termodinâmica -->
+        <div class="flashcard termodinamica">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-image">Espaço para imagem de calor e trocas térmicas</div>
+                    <div class="card-title">Termodinâmica</div>
+                </div>
+                <div class="card-back">
+                    <h3>Termodinâmica</h3>
+                    <p>Analisa as relações entre calor, temperatura, trabalho e energia interna dos sistemas físicos. Suas leis governam o equilíbrio térmico, a conservação de energia nos processos térmicos, o comportamento dos gases ideais e a entropia.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Eletromagnetismo -->
+        <div class="flashcard eletromagnetismo">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-image">Espaço para imagem de campo elétrico e magnético</div>
+                    <div class="card-title">Eletromagnetismo</div>
+                </div>
+                <div class="card-back">
+                    <h3>Eletromagnetismo</h3>
+                    <p>Unifica os fenômenos elétricos e magnéticos gerados por cargas em repouso ou em movimento. Abrange eletrostática, corrente e resistência elétrica, campos magnéticos e indução eletromagnética, base de circuitos e ondas eletromagnéticas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
